@@ -16,7 +16,8 @@ export const usersTable = pgTable("users", {
   emailVerified: boolean("email_verified").default(false),
 
   profileImageUrl: text("profile_image_url"),
-
+  salt: text("salt").notNull(),
+  password: text("password").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").$onUpdate(() => new Date()),
 });
